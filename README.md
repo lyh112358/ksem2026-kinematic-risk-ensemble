@@ -47,11 +47,12 @@ ksem2026-kinematic-risk-ensemble/
 ├── risk_constrained_stacking.py   # Dual-layer heterogeneous fusion (stacking / soft voting) with TMT features (LE/LS/LAcc/RPI)
 ├── lstm_focal_loss_baseline.py    # Cost-sensitive LSTM baseline with focal loss
 ├── tmt_feature_analysis.py        # SHAP-based interpretability toolkit
+├── results/                       # Result tables: main run, baselines, ablation, SHAP, base-model hyperparameters
 ├── requirements.txt
 └── README.md
 ```
 
-All four entry scripts expose a `__main__` block and can be run directly; dataset paths and cohort settings are defined at the top of each script.
+All four entry scripts expose a `__main__` block. Dataset paths are placeholders (`path/to/your/...`) to be pointed at the released tables; the files have the same names as in `used-datasets/ksem2026/01_data/` (`Merged_2020_全特征_updated.csv` … `Merged_2025_全特征_updated.csv`). Hyperparameter tables are in `results/base_model_params/`.
 
 ---
 
@@ -59,8 +60,7 @@ All four entry scripts expose a `__main__` block and can be run directly; datase
 
 The institutional MOOC tables and offline scores are de-identified. Row keys are one-way hashes; the release contains no names, student numbers, class, or college.
 
-- Public release of the tables actually read: https://github.com/lyh112358/used-datasets (`ml-early-warning/private`, `ml-early-warning/oulad`)
-- The OULAD portion follows the public student keys of Kuzilek, Hlosta, and Zdrahal (*Scientific Data*, 2017, CC BY 4.0).
+- Public release of the tables actually read: https://github.com/lyh112358/used-datasets (`ksem2026/01_data`: the six cohort tables `Merged_2020_全特征_updated.csv` … `Merged_2025_全特征_updated.csv`, plus the data-processing code in `ksem2026/02_data_pipeline`). Their row counts, label counts, rates and imbalance ratios reproduce Table 1 of the paper.
 - Raw institutional files are not redistributed in this repository.
 
 ---
@@ -76,6 +76,8 @@ Cross-cohort validation on multidimensional educational data (2020–2025 cohort
 | **Balanced-ACC** | **0.7709** | 0.7417 | 0.7030 |
 
 Supported by SHAP analysis, early dynamic indicators (RPI & LAcc) exhibit significantly higher predictive power than late-stage static performance metrics.
+
+The full result tables are in [`results/`](results/): the main run (`results/main`), baselines (`results/baselines`), ablation (`results/ablation`), SHAP (`results/shap`) and the base-learner hyperparameter tables (`results/base_model_params`). See `results/README.md`.
 
 ---
 
